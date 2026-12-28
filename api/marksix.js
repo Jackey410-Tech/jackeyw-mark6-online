@@ -151,7 +151,8 @@ function normalizePrizes(rawPrizes) {
 
   rawPrizes.forEach(p => {
     const t = String(p.type || p.division || '').toLowerCase();
-    const units = p.winningUnit !== undefined ? Number(p.winningUnit) : (p.winningUnits !== undefined ? Number(p.winningUnits) : null);
+        const rawUnits = p.winningUnit !== undefined ? Number(p.winningUnit) : (p.winningUnits !== undefined ? Number(p.winningUnits) : null);
+    const units = (rawUnits !== null && Number.isFinite(rawUnits)) ? Number((rawUnits / 10).toFixed(1)) : null;
     const dividend = parseMoney(p.dividend ?? p.payoutAmount ?? p.unitPrize);
 
     const fmtEntry = () => {
